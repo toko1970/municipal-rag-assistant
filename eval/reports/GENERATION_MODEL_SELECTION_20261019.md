@@ -22,6 +22,12 @@
 
 モデルの効果だけを比べるため、質問文と根拠文書を固定して全モデルへ同じ入力を渡した。根拠文書は、実務経験者承認済み90問評価ブックから抽出したケースごとの提示文書であり、このモデル比較中にベクトル検索は実行していない。検索結果の差を回答生成モデルの差へ混ぜないためのcontext-fixed評価である。
 
+### 3.1 Flash-Liteを比較基準にした理由
+
+10月19日の比較では、当時の既定モデル `gemini-3.1-flash-lite` から `gemini-3.8-flash` に切り替えた場合の回答品質・費用・応答時間の変化を確認するため、3.1 Flash-Liteを比較基準にした。3.1 Flash-Liteは9月の候補資料で低コスト候補とされ、formal 100問を生成エラー0件で完了した。構造化回答の8問比較の結果も踏まえ、9月27日に既定モデルへ採用していた。[モデル候補資料](../LLM_MODEL_CANDIDATES.md) · [formal 100問評価](../GEMINI_3_1_FORMAL_EVALUATION.md) · [既定モデルの変更判断](../GEMINI_3_1_TOP_K_ANSWER_EVALUATION.md)
+
+`gemini-3.5-flash-lite` も9月の候補資料に載っていた。同じトークン量で500問を実行した場合の当時の概算は、3.1 Flash-Liteが約$0.93、3.5 Flash-Liteが$1.25だった。3.5 Flash-Liteは10月9日に期限回答の指示を検証する別実験で使用したが、10月19日のモデル比較には含まれておらず、3.1 Flash-Liteとの回答精度の差は確認できていない。[10月9日の期限回答検証](../results/generalization_validation_20261009/report.md) · [予約テストの実行manifest](../results/model_tier_test_confirmation_20261019/run_manifest.json)
+
 ### 回答生成までの経路
 
 ```text
